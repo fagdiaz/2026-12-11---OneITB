@@ -1,0 +1,389 @@
+{
+  "speech": [
+    [
+      1,
+      "Apertura",
+      "Ritmo 00:00–01:05 min. Saludar, señalar los tres accesos de la pantalla y hacer una pausa breve.",
+      "Buenas tardes. Soy Francisco Agustín Díaz y presento OneITB, que desarrollamos con Leandro Dante Díaz y Rodrigo Enríquez para Prácticas Profesionalizantes III. Esta es la pantalla que ve cualquier visitante. Desde acá puede entrar con su cuenta, iniciar un registro estudiantil o solicitar el alta de una empresa. Para recorrer el sistema voy a seguir a Martín, un usuario de ejemplo. Durante la cursada consulta a un docente y, más adelante, prepara su perfil para una vacante. Quiero mostrar cómo lo acompaña la plataforma en esos dos momentos y qué información conserva cuando intervienen otras personas."
+    ],
+    [
+      2,
+      "Del problema a la propuesta",
+      "Ritmo 01:05–02:30 min. Recorrer las tarjetas junto a la infografía. Hacer una pausa en el ejemplo de la consulta.",
+      "Pensemos en una consulta que Martín hace en un grupo. El docente responde por privado y le manda un archivo. Semanas después, para recuperarlo, Martín necesita recordar quién respondió y en qué conversación quedó. En OneITB, la consulta y sus respuestas quedan en el muro de la materia. La misma idea se aplica al empleo. Si Martín actualiza su perfil, la empresa conserva igual lo que recibió al postularse. La bolsa reúne vacantes de empleadores habilitados por la institución, para que la búsqueda tenga un contexto reconocible. Y el chat permite conversar en privado, mientras que el muro tiene un circuito de denuncias con resolución registrada. En la infografía se puede seguir esa relación entre la cursada y la salida laboral."
+    ],
+    [
+      3,
+      "Dos temas para la misma experiencia",
+      "Ritmo 02:30–03:35 min. Comparar un botón y la navegación en ambos lados de la captura.",
+      "A la izquierda está Clean Tech, con superficies claras. A la derecha está Tech Noir, con una base oscura. Si miramos el acceso principal o la tarjeta de comunidad, tienen el mismo lugar y la misma función. La persona puede elegir cómo ver la aplicación y el navegador recuerda la preferencia. Para los textos y los controles se tomó el contraste WCAG AA como criterio de diseño. La comparación muestra cómo se aplica en estas dos vistas. Los temas cambian la apariencia. Las acciones disponibles dependen del rol y del recurso que la persona quiere abrir."
+    ],
+    [
+      4,
+      "Identidad, roles y autorización",
+      "Ritmo 03:35–05:15 min. Nombrar los seis roles, señalar el registro y cerrar con el ejemplo de la oferta propia.",
+      "Estudiante y Egresado participan en la comunidad y mantienen su perfil. El estudiante además puede seguir su cursada. El Profesor responde consultas y trabaja con comisiones de su alcance. El Empleador gestiona ofertas y postulantes propios. El Moderador resuelve denuncias y el Administrador mantiene el catálogo y los roles. En la captura, el panel de la izquierda muestra la cuenta local y el botón de Microsoft 365. BCrypt protege la contraseña local almacenada y el JWT identifica la sesión. Con Microsoft Entra ID, PKCE vincula el intercambio del código con el cliente que inició el ingreso. El formulario de la derecha se reserva al alta pública de estudiantes institucionales. Tiene límites de frecuencia y sus respuestas evitan revelar si una cuenta ya existe. Después del ingreso, el servidor vuelve a verificar cada acción protegida. Por ejemplo, un empleador habilitado puede revisar sus propias candidaturas."
+    ],
+    [
+      5,
+      "De la interfaz a los datos",
+      "Ritmo 05:15–06:50 min. Seguir una consulta de vacantes del cliente a SQL y volver con el resultado.",
+      "Cuando Martín abre la bolsa, React muestra la pantalla y Apollo solicita las vacantes activas por GraphQL. HotChocolate recibe la operación sobre .NET y la deriva al servicio. Ahí se aplican las reglas del producto. Por ejemplo, si en lugar de leer vacantes un empleador quiere cambiar el estado de una candidatura, el servicio comprueba quién pide el cambio y de quién es la oferta. EF Core traduce las operaciones sobre el modelo y SQL Server conserva los datos. El resultado vuelve por la API y Apollo actualiza la pantalla. Si seguimos las flechas del diagrama, HTTP atiende consultas y mutaciones y WebSocket lleva eventos. Los binarios tienen endpoints HTTP propios. En chat, la descarga pasa por un control de pertenencia a la conversación."
+    ],
+    [
+      6,
+      "Cómo leer el modelo de datos",
+      "Ritmo 06:50–08:25 min. Leer los tres dominios de izquierda a derecha. Dar un ejemplo del efecto de dos ediciones.",
+      "El diagrama reúne treinta y nueve entidades, sesenta y siete claves foráneas y treinta y ocho migraciones sin cambios de modelo pendientes en el corte verificado. A la izquierda están identidad, perfil y empleo. En el centro están el muro, el chat y la moderación. A la derecha quedan la cursada, las comisiones y la auditoría. Esas agrupaciones ayudan a seguir las relaciones sin repasar cada tabla. Restrict protege las dependencias: no se elimina por arrastre una inscripción necesaria para una nota. La única cascada enlaza la cuenta con el usuario. El borrado lógico retira del muro una publicación sin perder la referencia que puede necesitar una denuncia. Y si dos personas editan la misma calificación, la versión de fila permite detectar que una de ellas guardó con datos que quedaron desactualizados."
+    ],
+    [
+      7,
+      "El muro y el contexto de la consulta",
+      "Ritmo 08:25–09:35 min. Señalar el compositor, una publicación y el lugar donde aparecen las respuestas.",
+      "Arriba está el formulario para escribir una consulta y elegir la materia. Debajo se ven publicaciones de docentes, con su materia, respuestas y reacciones. Si Martín busca una consulta de Programación, la puede ubicar por carrera y materia. La publicación conserva el hilo y su estado determina si sigue visible en el muro. Cuando se desactiva, el borrado lógico mantiene su referencia para moderación. Así una consulta útil queda disponible para quienes cursan la misma materia y, si la institución tiene que intervenir, puede identificar el contenido al que se refiere el reporte."
+    ],
+    [
+      8,
+      "Seguimiento y constancias",
+      "Ritmo 09:35–10:50 min. Señalar los selectores y la pestaña Progreso y notas. Distinguir nota y constancia.",
+      "Esta captura muestra el módulo académico y el acceso a Progreso y notas. Para registrar una nota, el servidor comprueba que el docente está autorizado para la comisión y vinculado a la carrera en UserCareer. En el progreso de cada materia, «Validado por» identifica al responsable registrado en assignedBy cuando ese dato está disponible. La constancia de alumno regular se emite tras comprobar la vigencia institucional para el estudiante y la carrera, incluida una eventual revocación. La sincronización con SIU Guaraní opera hoy con un adaptador de demostración; la vinculación institucional real queda como evolución futura."
+    ],
+    [
+      9,
+      "El CV que recibe la empresa",
+      "Ritmo 10:50–12:25 min. Señalar el perfil a la izquierda y el PDF a la derecha. Pausar después de cada paso.",
+      "A la izquierda se ve el perfil profesional de Martín. Lo puede actualizar al incorporar una experiencia. Al postularse, revisa los datos que va a enviar y confirma la candidatura. Ahí guardamos en JobApplicationCv una copia versionada del contenido. La empresa autorizada puede abrir esa copia y exportar el PDF A4 de esa candidatura, con texto seleccionable y una estructura preparada para sistemas de selección. Supongamos que Martín destacó SQL al postularse y después agregó C# al perfil. La nueva habilidad queda disponible para un envío posterior. Cuando la empresa vuelve a la primera candidatura, consulta los datos que recibió en ese momento. Lo que se conserva es el contenido. El PDF se genera al exportar esa versión."
+    ],
+    [
+      10,
+      "De la habilitación a la vacante",
+      "Ritmo 12:25–13:30 min. Señalar una oferta, su descripción y el dato de ubicación o modalidad.",
+      "Esta es la bolsa que ve un estudiante. Para publicar vacantes, una empresa primero solicita el alta y la institución aprueba su acceso. Después la empresa habilitada puede publicar una oferta. En las tarjetas se ve el puesto, la empresa, la descripción y la ubicación o modalidad. Martín puede revisar ahí si la oferta se relaciona con su carrera y si le sirve la modalidad indicada. La validación de la empresa reduce el riesgo de publicaciones poco confiables y deja un responsable identificable para cada oferta. En la pantalla siguiente vamos a ver qué ocurre del lado de la empresa cuando recibe una candidatura."
+    ],
+    [
+      11,
+      "Seguimiento desde el portal B2B",
+      "Ritmo 13:30–14:45 min. Elegir una oferta y señalar los filtros Pendientes, Revisados y Rechazados.",
+      "En Mis ofertas y postulantes, la empresa ve quién se postuló a cada vacante propia. Puede filtrar por Pendiente, Revisado o Rechazado. Cuando cambia un estado, el servicio verifica que el identificador del empleador de la oferta coincida con el de la cuenta autenticada. Por ejemplo, un empleador no puede modificar la candidatura de una vacante que publicó otra empresa. Al abrir el CV, consulta la versión que quedó asociada a esa candidatura. El estado registra el avance de la revisión y el vínculo con el CV permite recuperar el contenido presentado, aunque la persona haya seguido editando su perfil."
+    ],
+    [
+      12,
+      "Del mensaje al cierre de sesión",
+      "Ritmo 14:45–16:30 min. Seguir los tres pasos. Dar unos segundos para ubicar el hilo en la captura.",
+      "Acá se ve una conversación entre Martín y Lucía. Primero se guarda el mensaje y WebSocket avisa a la identidad destinataria. Si la conexión se corta, el historial persistido permite recuperar lo que pasó. Segundo, los adjuntos se guardan fuera de la carpeta pública. Al abrir uno, el servidor autentica a la persona y comprueba que participa en el chat. Cuando el cliente solicita un intervalo válido, el endpoint puede responder HTTP 206 y entregar solo esa parte, por ejemplo para reproducir un tramo de audio. Tercero, si una persona cierra la sesión en una pestaña, BroadcastChannel avisa a las otras. Apollo detiene los transportes y las suscripciones, limpia su caché y la época de sesión deja afuera eventos atrasados. En la demo voy a usar dos sesiones aisladas para mostrar a qué cuenta llega el mensaje y quién puede abrir el archivo."
+    ],
+    [
+      13,
+      "De una denuncia a una resolución",
+      "Ritmo 16:30–17:45 min. Ubicar el panel y recorrer denuncia, resolución y gestión institucional.",
+      "Sigamos una denuncia sobre un comentario. El sistema conserva qué comentario se reportó y a qué publicación pertenece. SQL valida el par de identificadores y evita que un reporte quede asociado a una publicación equivocada. La moderación puede resolver el caso y la decisión queda registrada, con la identidad del denunciante protegida ante la comunidad. El mismo panel ofrece tareas de administración para mantener carreras, materias, comisiones y roles de usuario. Son responsabilidades con permisos diferentes. En la próxima lámina voy a mostrar cómo se comprobó, entre otras cosas, que ciertas operaciones se rechazan cuando el usuario carece del permiso necesario."
+    ],
+    [
+      14,
+      "Qué demuestra cada grupo de pruebas",
+      "Ritmo 17:45–19:35 min. Leer la suma core y luego las tres columnas. Dejar la suite SQL explícitamente aparte.",
+      "Las cifras corresponden al corte c629460. Las cuatrocientas veinte pruebas de Vitest, en setenta y dos suites, verifican comportamientos en el cliente. Un ejemplo es que cerrar sesión en una pestaña limpia los datos de esa cuenta en las demás. Las cuatrocientas diecisiete pruebas de xUnit, ejecutadas en Release, cubren las reglas del servidor. Por ejemplo, una empresa ajena no puede modificar el estado de una candidatura. Juntas son ochocientas treinta y siete pruebas core aprobadas. En ese mismo corte se ejecutó aparte GOB12SqlConcurrency sobre SQL Server 2022 real. Pasaron once de once. Una prueba enfrenta dos ediciones de la misma nota y comprueba que se conserva la primera que pudo guardar. Otras prueban que reenviar el mismo mensaje recupera el original y que dos mensajes concurrentes no consumen el mismo adjunto. El recibo identifica el corte, el motor y los resultados de esa ejecución."
+    ],
+    [
+      15,
+      "Lectura del despliegue",
+      "Ritmo 19:35–21:00 min. Recorrer el diagrama de despliegue de arriba abajo y señalar al final el bloque verde.",
+      "El navegador entra por el proxy seguro. NGINX sirve el cliente React y reenvía las solicitudes a la API .NET dentro de Docker Compose. SQL Server guarda los datos, Redis distribuye eventos y un volumen conserva los archivos. Microsoft Entra ID se usa para identidad, Cloudinary para medios y el protocolo SMTP para correo. GitHub Actions automatiza la integración continua. Compila y ejecuta pruebas antes de publicar. Las claves de la aplicación se configuran en el servidor, fuera del repositorio. En la tarjeta verde están los controles comprobados. Los tokens (JWT) identifican la sesión. PKCE protege el intercambio del código de inicio de sesión y el servidor aplica permisos por rol (RBAC). Las claves foráneas con borrado restringido protegen relaciones y RowVersion detecta cambios hechos por otra persona antes de guardar. Para descargar un adjunto privado, el servidor verifica quién lo pide y si participa en la conversación."
+    ],
+    [
+      16,
+      "Qué queda para producción pública",
+      "Ritmo 21:00–22:15 min. Señalar primero las tres brechas y después las validaciones con proveedores.",
+      "Para abrir el sistema al público, cada archivo servido por /uploads debe tener su propio control de acceso. En el chat ya comprobamos los permisos de cada participante al descargar un adjunto. En el servidor definitivo hay que verificar los certificados y el cifrado de transporte (TLS) para las conexiones web y en tiempo real. Para operar el sistema, queda centralizar registros de actividad, métricas y alertas. Del lado de las integraciones, falta probar el correo institucional por SMTP y un servicio Redis administrado. Cloudinary y Microsoft Entra ID ya se integran en el código. Queda probar una cuenta productiva de Cloudinary y completar las pruebas de identidad en el entorno institucional. También hay que validar alertas ante fallos de almacenamiento e incorporar escaneo antimalware y desarmado y reconstrucción de archivos (CDR). La demostración se realiza en el entorno controlado."
+    ],
+    [
+      17,
+      "Balance y pase a la demostración",
+      "Ritmo 22:15–23:35 min. Recorrer los seis bloques con la vista y anticipar los cuatro pasos de la demo.",
+      "Los ciento diecisiete ítems corresponden al alcance acordado. Las seis tarjetas agrupan identidad, comunidad, cursada, perfil profesional, empleo y operación con moderación y tiempo real. La memoria documenta el sistema y su uso en ochenta y seis páginas y treinta y una figuras. Cuando pasemos a la aplicación, primero voy a abrir una consulta y seguir el perfil hasta confirmar el CV de una candidatura. Después voy a mostrar una vacante y el postulante desde la cuenta de su empleador. En el tercer paso usaré dos cuentas para mostrar el aviso del chat y abrir un adjunto privado. Finalmente voy a ubicar una denuncia y explicar el conflicto que detecta el sistema al guardar una nota que otra persona ya editó."
+    ],
+    [
+      18,
+      "Cierre e invitación al tribunal",
+      "Ritmo 23:35–24:00 min. Hacer una pausa después del agradecimiento y ceder la palabra al tribunal.",
+      "Muchas gracias por su tiempo. Quedo a disposición del tribunal para responder preguntas. Si quieren ver OneITB en funcionamiento, podemos empezar por el muro o abrir el recorrido que prefieran."
+    ]
+  ],
+  "slides": [
+    [
+      "OneITB",
+      "Plataforma web de comunidad académica, seguimiento y empleabilidad",
+      "Prácticas Profesionalizantes III|Presentador: Díaz, Francisco Agustín|ISFT N.º 197 — Instituto Tecnológico Beltrán",
+      "Tres logos institucionales y captura del inicio público con sus entradas a sesión, registro y alta empresarial.",
+      "Presentar a los autores y seguir a Martín desde la cursada hasta una postulación.",
+      "Memoria técnica · portada y Figura 14",
+      ""
+    ],
+    [
+      "El problema institucional y la propuesta de valor",
+      "Un espacio institucional para recuperar el contexto que se pierde entre chats, archivos y avisos",
+      "Comunidad por carrera y materia|Perfil y CV ATS|Bolsa de empleo curada|Chat privado y moderación",
+      "Infografía institucional y cuatro tarjetas que vinculan cada pilar con un problema cotidiano.",
+      "Partir de una consulta que se pierde en un chat y recorrer las cuatro tarjetas.",
+      "Memoria técnica · planteo del problema y Figura 1",
+      ""
+    ],
+    [
+      "Experiencia visual dual · Clean Tech y Tech Noir",
+      "Las dos vistas muestran el mismo inicio público",
+      "Contraste con criterio WCAG AA|Preferencia guardada|Paridad de componentes",
+      "Comparativa panorámica del inicio en ambos temas, con tres pistas para leer las diferencias y coincidencias.",
+      "Señalar texto, botones y navegación. El criterio AA orienta el contraste, sin afirmar una auditoría WCAG completa.",
+      "Memoria técnica · experiencia visual. FrontEnd/OneItb-FE/src/context/ThemeContext.jsx",
+      ""
+    ],
+    [
+      "Ecosistema de 6 roles e identidad segura",
+      "El servidor verifica el rol y los permisos sobre el recurso solicitado",
+      "Estudiante y Egresado|Profesor|Empleador, Moderador y Administrador",
+      "Captura del ingreso local o por Microsoft 365 y del registro público institucional, junto a los tres grupos de roles.",
+      "Señalar las dos entradas y explicar con una oferta propia cómo se comprueba la pertenencia.",
+      "Memoria técnica · roles y acceso. API Graphql/Services/Auth/",
+      ""
+    ],
+    [
+      "Arquitectura desacoplada por capas",
+      "Una consulta a la bolsa recorre el cliente, la API y la base de datos",
+      "1. React y Apollo|2. .NET y HotChocolate|3. EF Core y SQL Server",
+      "Figura 25 a gran escala con tres tarjetas que siguen el recorrido de una consulta.",
+      "Seguir la consulta de vacantes y ubicar en el diagrama el transporte de eventos y archivos.",
+      "Memoria técnica · arquitectura de componentes (Figura 26 en la Memoria). API Graphql/OneITB/Startup.cs",
+      "Cliente web|API y servicios|Datos"
+    ],
+    [
+      "Modelo de datos relacional · DER completo",
+      "39 entidades · 67 claves foráneas · 38 migraciones · 0 cambios pendientes de EF Core",
+      "Tres dominios|Restrict con una cascada|Borrado lógico y RowVersion",
+      "DER horizontal de 39 entidades, con tres notas de lectura debajo de la imagen.",
+      "Leer de izquierda a derecha e ilustrar Restrict y RowVersion con una calificación.",
+      "Memoria técnica · modelo relacional. API Graphql/Data/OneItbContext.cs",
+      ""
+    ],
+    [
+      "Comunidad académica · Muro por carrera y materia",
+      "Las consultas quedan vinculadas al contexto de la cursada",
+      "Qué se ve en el muro|Carrera, materia y estado|Borrado lógico",
+      "Captura ampliada del compositor y las publicaciones reales de ejemplo.",
+      "Señalar una consulta del muro, su materia y el lugar donde quedan las respuestas.",
+      "Memoria técnica · Figura 16. FrontEnd/OneItb-FE/src/Components/publication/Feed.jsx",
+      ""
+    ],
+    [
+      "Seguimiento académico · Comisiones, notas y constancias",
+      "La calificación de una materia y la vigencia institucional se comprueban por separado",
+      "Docentes autorizados por comisión|Notas con responsable visible|Constancias con vigencia",
+      "Captura ampliada del módulo académico con selectores y pestaña de progreso y notas.",
+      "Ubicar Progreso y notas, explicar «Validado por» y distinguir una nota de la constancia. La sincronización con SIU Guaraní opera hoy con un adaptador de demostración; la vinculación institucional real queda como evolución futura.",
+      "Memoria técnica · gestión académica. API Graphql/Services/Academic/AcademicService.cs",
+      ""
+    ],
+    [
+      "Perfil profesional y CV ATS inmutable",
+      "La candidatura conserva el contenido que el postulante confirmó al enviar",
+      "1. El perfil evoluciona|2. La candidatura fija el CV|3. La empresa exporta el PDF A4",
+      "Perfil profesional de Martín y ejemplo de PDF A4 con texto seleccionable, más el recorrido de tres pasos.",
+      "Ejemplificar con una habilidad agregada al perfil después de postularse.",
+      "Memoria técnica · perfil y CV ATS. API Graphql/Services/Jobs/JobService.ApplicationCv.cs",
+      "Perfil editable|Copia versionada|PDF A4"
+    ],
+    [
+      "Bolsa de empleo curada y validación de empleadores",
+      "La institución habilita a las empresas que pueden publicar vacantes",
+      "Alta institucional|Vacantes activas|Relevancia y confianza",
+      "Captura ampliada de la bolsa, con descripción, ubicación o modalidad y estado de postulación en cada oferta.",
+      "Usar una vacante remota o híbrida de ejemplo. Carrera y modalidad orientan la lectura de sus datos.",
+      "Memoria técnica · Figura 22. API Graphql/Services/Auth/EmployerAuthService.cs y API Graphql/Services/Jobs/JobService.cs",
+      ""
+    ],
+    [
+      "Portal B2B y trazabilidad de candidaturas",
+      "La empresa consulta postulaciones y CV asociados a sus propias ofertas",
+      "Pertenencia de la oferta|Estados de postulación|CV versionado",
+      "Captura ampliada de Mis ofertas y postulantes, con filtros por estado y candidatos agrupados por vacante.",
+      "Señalar los tres estados y explicar qué controla el servidor al modificar una candidatura.",
+      "Memoria técnica · Figura 23. API Graphql/Services/Jobs/JobService.cs",
+      ""
+    ],
+    [
+      "Chat en tiempo real y adjuntos privados",
+      "Cada aviso llega a su destinatario y cada archivo exige permiso sobre la conversación",
+      "1. WebSocket por identidad|2. Descarga privada con HTTP 206|3. Cierre de sesión",
+      "Captura ampliada de la conversación entre Martín y Lucía, junto a tres controles de privacidad.",
+      "Seguir el aviso, la lectura parcial del archivo y el cambio de identidad en dos pestañas.",
+      "Memoria técnica · mensajería. API Graphql/OneITB/Controllers/MessageAttachmentsController.cs. FrontEnd/OneItb-FE/src/data/graphql/GraphqlProvider.js",
+      "Aviso en vivo|Adjunto autorizado|Limpieza de sesión"
+    ],
+    [
+      "Gobernanza, moderación y panel de administración",
+      "Cada denuncia apunta a un contenido concreto y su resolución queda registrada",
+      "Integridad de la denuncia|Moderación auditable|Catálogo académico y roles",
+      "Captura ampliada del panel administrativo y tres tarjetas sobre las tareas del Moderador y del Administrador.",
+      "Seguir una denuncia de comentario hasta la resolución y luego ubicar el catálogo.",
+      "Memoria técnica · moderación. API Graphql/Services/Social/SocialService.cs",
+      "Comentario y publicación|Denuncia|Resolución"
+    ],
+    [
+      "Calidad, pruebas automatizadas y concurrencia real",
+      "837/837 pruebas core en el corte c629460. La concurrencia SQL se ejecutó aparte",
+      "420/420|417/417|11/11",
+      "Tres columnas con evidencias de Vitest, xUnit Release y SQL Server real.",
+      "Leer la suma de regresión core y explicar qué error detecta cada columna. Nombrar GOB12SqlConcurrency.",
+      "docs/audit/evidencias/PREFLIGHT_CERTIFIED_SPEC243_2026-12-08.json · docs/audit/evidencias/SQL_CONCURRENCY_SPEC243_2026-12-08.md",
+      ""
+    ],
+    [
+      "Topología de despliegue y controles verificados",
+      "El navegador entra por el proxy y la API coordina datos, eventos y archivos",
+      "Entrada y publicación|Servicios en Docker|Datos e integraciones|Controles verificados",
+      "Figura 27 de la Memoria con tarjetas sobre proxy, servicios en Docker, almacenamiento e integraciones. El bloque verde reúne los controles verificados.",
+      "Explicar cómo GitHub Actions compila y prueba antes de publicar y cómo el servidor recibe las claves fuera del repositorio. Recorrer el flujo y señalar los controles verificados.",
+      "Memoria técnica · topología de despliegue (Figura 27 en la Memoria). docs/project_docs/architecture-and-design.md",
+      "Navegador y proxy seguro|NGINX y API .NET|SQL Server, Redis y archivos"
+    ],
+    [
+      "Brechas abiertas y ruta a producción",
+      "La defensa usa un entorno controlado. La apertura al público exige resolver estos puntos",
+      "Brechas técnicas conocidas|Validaciones con proveedores",
+      "Dos columnas con las brechas en archivos, cifrado y observabilidad y las compuertas de correo, Redis, medios, identidad, operación y seguridad de archivos.",
+      "Distinguir la entrega de /uploads del canal autenticado del chat. Explicar qué controles y pruebas con proveedores quedan pendientes en producción.",
+      "docs/project_docs/ROADMAP.md · gates de producción. docs/audit/FINAL_AUDIT_REPORT.md",
+      ""
+    ],
+    [
+      "Balance integral y hoja de ruta de la demo",
+      "Seis bloques funcionales y cuatro recorridos para verificar el sistema en vivo",
+      "Memoria técnica · 86 págs. y 31 figuras|Demo local · Docker, .NET 8 y React 18",
+      "Balance de 117/117 ítems, seis bloques de alcance, cuatro pasos de la demo y seis cuentas locales.",
+      "Anticipar los cuatro recorridos y dejar el cambio de ventana para después del cierre.",
+      "Memoria técnica · balance y manual de usuario. docs/project_docs/ROADMAP.md",
+      "Muro y perfil: abrir una consulta y confirmar el CV de una candidatura.|Bolsa B2B: abrir una oferta propia y revisar un postulante.|Chat: intercambiar un mensaje entre dos sesiones y abrir un adjunto privado.|Gobierno y notas: ubicar una denuncia y mostrar un conflicto de edición."
+    ],
+    [
+      "Muchas gracias",
+      "Prácticas Profesionalizantes III · ISFT N.º 197 — Instituto Tecnológico Beltrán",
+      "",
+      "Logo OneITB en alta resolución, agradecimiento y pie institucional sobre fondo claro.",
+      "Agradecer y dar paso a la aplicación o a las preguntas del tribunal.",
+      "Memoria técnica · portada institucional y convocatoria de la mesa",
+      ""
+    ]
+  ],
+  "demoAccounts": {
+    "heading": "Cuentas demo locales (6 roles) · Clave única: Test1234!",
+    "accounts": [
+      ["Estudiante", "estudiante1.ads@itbeltran.com.ar"],
+      ["Egresado", "egresado1@itbeltran.com.ar"],
+      ["Empleador", "empleador1@itbeltran.com.ar"],
+      ["Profesor", "profesor1.ads@itbeltran.com.ar"],
+      ["Moderador", "moderador1@itbeltran.com.ar"],
+      ["Administrador", "admin1@itbeltran.com.ar"]
+    ]
+  },
+  "qa": [
+    [
+      "¿Qué pasa si el socket se corta justo después de enviar?",
+      "La recepción de un evento y la escritura en SQL son hechos distintos. Al reconectar, Apollo debe reconciliar la conversación persistida y las identidades del mensaje para evitar duplicados. El cliente WS usa conexión perezosa, parámetros de identidad al conectar y hasta ocho reintentos. Verificaría el caso con dos perfiles, una desconexión y el historial después de recargar.",
+      "FrontEnd/OneItb-FE/src/data/graphql/GraphqlProvider.js; API Graphql/Services/Messaging/MessagingService.cs"
+    ],
+    [
+      "¿Cómo evita Apollo que la siguiente cuenta vea la caché de la anterior?",
+      "El cierre de sesión debe detener los transportes y las suscripciones asociados a esa identidad y purgar el estado de Apollo. El cliente mantiene una época de sesión para distinguir operaciones rezagadas. Probaría logout en una pestaña, reemplazo de cuenta en otra y llegada tardía de un evento antiguo. En el servidor también debe comprobarse a qué usuario corresponde el tópico.",
+      "FrontEnd/OneItb-FE/src/data/graphql/GraphqlProvider.js; src/context/sessionTabs.adversarial.test.jsx"
+    ],
+    [
+      "¿Por qué eligieron HotChocolate si GraphQL amplía la superficie de ataque?",
+      "Nos dio esquema tipado, integración con servicios .NET y suscripciones en el mismo contrato. La flexibilidad exige decidir qué campos publicar y limitar profundidad, costo y paginación. Una autorización en sectionRoster no protegía automáticamente una navegación desde subjects. El corte excluye esa navegación del tipo público. Probaría la consulta positiva del catálogo y la selección anónima indebida contra el esquema efectivo.",
+      "API Graphql/OneITB/Startup.cs; API Graphql/OneITB/GraphQL/Query.cs"
+    ],
+    [
+      "¿Qué impide que alguien cambie el usuario en el cuerpo de la petición?",
+      "El actor de las operaciones protegidas se toma del claim del JWT validado. El ID de un alumno o una oferta puede ser un destino legítimo, pero el servicio debe comprobar la relación con el actor. Daría como ejemplo un profesor auténtico que intenta calificar una comisión ajena: su rol es correcto y la asignación es incorrecta. Espero denegación y que no cambie la fila.",
+      "API Graphql/OneITB/GraphQL/Mutation.cs; AcademicService.cs; AcademicSectionGradeTests.cs"
+    ],
+    [
+      "Si edito mi CV o la plantilla mañana, ¿qué verá el empleador?",
+      "La proyección visible se serializa como JSON con versión de esquema. Al confirmar se contrasta el hash de la vista previa y se guarda una captura asociada a la candidatura. El empleador autorizado lee esa captura, de modo que una edición posterior del perfil no cambia sus datos. El PDF A4 se genera luego a partir del contenido que quedó guardado. Una postulación histórica sin captura mantiene ese estado.",
+      "API Graphql/Services/Jobs/CapturedApplicationCv.cs; JobService.ApplicationCv.cs; JobApplicationCvTests.cs"
+    ],
+    [
+      "¿Qué significan DeleteBehavior.Restrict y el borrado lógico?",
+      "Restrict impide borrar una fila principal mientras existan referencias que la necesitan; por ejemplo, conservar una nota exige conservar la inscripción a la que pertenece. El borrado lógico cumple otra función: retira contenido de las consultas normales manteniendo su fila para trazabilidad. Aplicar uno no sustituye al otro. Las claves foráneas deben ser explícitas para poder inspeccionarlas en la migración.",
+      "API Graphql/Data/OneItbContext.cs; 20261109005522_AddAcademicSectionsAndRegularity.cs"
+    ],
+    [
+      "¿Por qué dos índices filtrados para las denuncias?",
+      "Un reporte de publicación tiene CommentId nulo y uno de comentario lo tiene definido. Cada índice exige unicidad por denunciante y por su propio destino mientras el estado sea Pending. La FK adicional (CommentId, InquiryId) exige que la pareja exista en Comments. El filtro controla duplicados; la FK controla coherencia. Para probar la carrera de verdad abriría dos contextos sobre SQL Server.",
+      "API Graphql/Data/Migrations/20261109001432_AddCommentReportingAndFilteredIndexes.cs; SocialService.cs"
+    ],
+    [
+      "¿Para qué sirve ExpectedVersion si SQL Server ya genera RowVersion?",
+      "El motor conoce la versión de la fila. Solo el cliente sabe qué versión vio el docente antes de editar. En un alta todavía no hay versión previa. En una actualización el servicio exige esa versión, compara con la actual y EF protege la escritura concurrente. Si cambió, corresponde releer y decidir; reintentar automáticamente podría borrar la corrección del otro docente.",
+      "API Graphql/Services/Academic/AcademicService.cs; AcademicSectionGradeTests.cs"
+    ],
+    [
+      "¿Una cursada aprobada acredita regularidad en la institución?",
+      "No. La nota identifica una materia y una inscripción por período. Para emitir regularidad se consulta EnrollmentStanding del estudiante y carrera, con estado, inicio, fin y revocación. La fuente institucional y sus reglas deben aceptarse antes de operar con padrones reales. Una declaración de carrera o datos sintéticos permiten probar flujos, pero no emitir una constancia institucional real.",
+      "API Graphql/Services/Academic/AcademicService.cs · IssueRegularStudentCertificateAsync; AcademicSectionGradeTests.cs"
+    ],
+    [
+      "¿Qué verifica Entra y qué verifica OneITB?",
+      "Entra autentica la cuenta institucional. MSAL usa código de autorización con PKCE y la ruta /auth/microsoft/callback. El backend verifica firma, emisor, audiencia y vigencia del token externo; usa identificadores institucionales para vincular la identidad y emite la sesión de la aplicación. OneITB decide el rol y la autorización sobre datos. Las pruebas del validador son reproducibles sin proyectar secretos; el tenant real necesita aceptación externa.",
+      "API Graphql/Services/Auth/MicrosoftEntraTokenValidator.cs; MicrosoftEntraTokenValidatorTests.cs; docs/audit/RUNBOOK_DEV.md (Microsoft Entra)"
+    ],
+    [
+      "¿Qué demuestra un 206 y qué pasa si un tercero conoce la URL?",
+      "206 indica que el servidor entregó solo el intervalo válido de una representación. La seguridad proviene de validar la identidad y comprobar que el solicitante sea remitente o destinatario antes de abrir el archivo. Un tercero identificado recibe 403 para un adjunto existente y una ausencia produce 404. Cache-Control limita almacenamiento por cachés; un participante autorizado aún puede guardar los bytes que recibe.",
+      "API Graphql/OneITB/Controllers/MessageAttachmentsController.cs; PrivateMessageAttachmentTests.cs"
+    ],
+    [
+      "¿Los tests verdes y cero migraciones pendientes certifican producción?",
+      "Las suites respaldan 837 pruebas automatizadas core ejecutadas en verde: 417 de backend con xUnit en Release y 420 de frontend con Vitest en 72 suites, sobre un árbol limpio en el commit c629460 de la rama de entrega. La evidencia por separado incluye 11/11 pruebas de concurrencia sobre SQL Server 2022 y la calibración de costo de BCrypt. La verificación de drift compara el modelo EF de 39 entidades y 67 claves foráneas con su snapshot, sin cambios pendientes. Para saber si una base específica está al día hay que consultar sus migraciones aplicadas. Siguen abiertos para un despliegue público: la entrega de /uploads/{file} sin autorización por objeto, el TLS en el destino real, la observabilidad centralizada y los proveedores externos reales (SMTP, Redis gestionado, Cloudinary, tenant de Microsoft Entra ID y escaneo antimalware/CDR). Por eso no se afirma una producción pública cerrada.",
+      "docs/project_docs/architecture-and-design.md (brechas abiertas); docs/audit/RUNBOOK_DEV.md (validación)"
+    ],
+    [
+      "¿Cómo se organizó la revisión técnica y quién decidió aceptar los resultados?",
+      "La revisión se dividió en funciones: arquitectura propuso una forma de atacar las consultas públicas, pruebas definió casos negativos y la integración local contrastó código y resultados. El valor está en la evidencia que otro puede repetir. Una ejecución simulada no se acepta como verificación de cierre, y un commit o una publicación requieren decisión del equipo. Un dictamen de revisión no certifica por sí mismo cada flujo del producto.",
+      "docs/audit/RUNBOOK_DEV.md (validación); docs/project_docs/BRANCHING_STRUCTURE.md"
+    ],
+    [
+      "¿Qué haría antes de habilitar un piloto abierto?",
+      "Validaría en el entorno de destino el tenant Microsoft, permisos de archivos, TLS, observabilidad y tratamiento de malware. Repetiría la demo con dos identidades aisladas y dejaría evidencia de los errores y del cierre de sesión. Para uso académico controlado se delimitan datos y participantes; para operación institucional permanente hace falta acordar responsables, monitoreo y recuperación.",
+      "docs/project_docs/architecture-and-design.md (brechas abiertas); docs/audit/RUNBOOK_DEV.md"
+    ],
+    [
+      "¿Cómo calibraron el costo 12 de BCrypt y qué evidencia técnica tienen de que resiste ataques de denegación de servicio (DoS) por agotamiento de hilos?",
+      "En la verificación del costo de BCrypt ejecutamos una suite de benchmarking bajo xUnit midiendo percentiles p50/p95, utilización de CPU acumulada del proceso y scheduler probes. El costo 12 arrojó un p50 de ~242 ms por hash/verificación, cumpliendo el piso institucional de 100 ms y manteniéndose holgadamente bajo el guardrail serial de 500 ms. Además, sometimos el hasher a ráfagas concurrentes de 8 y 16 operaciones mixtas sin que se degradara la capacidad de respuesta (p95 extremo a extremo < 800 ms vs guardrail de 5000 ms, y scheduler probes < 300 ms vs guardrail de 1000 ms). Los ratios temporales contra contraseñas inválidas se mantuvieron entre 0.985 y 1.005, dentro de la banda segura de 2/3 a 1.5.",
+      "API Graphql/Tests/Services.Tests/Security/BCryptWorkFactorBenchmarkTests.cs; scripts/Invoke-BCryptWorkFactorBenchmark.ps1"
+    ],
+    [
+      "¿Qué mecanismos impiden que un atacante sature la CPU mediante consultas GraphQL recursivas o con miles de aliases?",
+      "HotChocolate 14 está configurado en Startup con tres capas defensivas coordinadas verificadas con pruebas automatizadas (valores por defecto configurables vía GraphQL:*): 1) MaxExecutionDepth de 15 por defecto, que aborta de inmediato cualquier consulta anidada a profundidad 16 (incluso mediante fragmentos) antes de invocar resolvers o tocar la base de datos, complementado con MaxPageSize = 50; 2) Reglas de complejidad y costo (MaxFieldCost y MaxTypeCost = 200.000 por defecto con EnforceCostLimits = true), que rechazan ataques de multiplicación por alias; y 3) ParserOptions con límites léxicos (MaxAllowedFields=20.000, MaxAllowedNodes=50.000, MaxAllowedTokens=100.000), bloqueando documentos anómalos antes de asignar memoria de ejecución.",
+      "API Graphql/OneITB/Startup.cs; API Graphql/Tests/Services.Tests/GraphQL/GraphQLSecurityHardeningTests.cs"
+    ],
+    [
+      "¿Por qué el criterio de aprobación de las pruebas no fija una cantidad de tests y cómo se registra la línea base?",
+      "Fijar una cantidad estática generaba contradicciones cada vez que el endurecimiento de seguridad y la auditoría técnica incorporaban nuevas matrices de prueba. El criterio vigente es que todas las suites oficiales existentes se ejecuten sobre el mismo commit limpio, sin fallos ni omisiones no autorizadas, y que se registren las cifras exactas de ese corte: hoy 417 de backend con xUnit y 420 de frontend con Vitest en 72 suites, es decir 837 pruebas core, más 11/11 de concurrencia en SQL Server informadas por separado. Así la cifra siempre queda asociada a un commit, a un comando y a un entorno.",
+      "docs/audit/RUNBOOK_DEV.md (validación y registro de la línea base)"
+    ],
+    [
+      "¿Cómo garantizan en el enrutamiento de React que un Estudiante o Profesor no pueda acceder indebidamente a las vistas y mutaciones de reclutamiento laboral de Empleador?",
+      "En el frontend, EmployerJobOffers.jsx verifica el rol del usuario mediante useAuth() y aplica una barrera estricta que autoriza únicamente a Empleador y Administrador. Si accede un Estudiante, Profesor, Egresado o Moderador, se renderiza una vista de 'Acceso restringido' y se suspende la consulta GraphQL (skip: !isAuthorized). En el backend, la consulta myJobOffers y las mutaciones CreateJobOffer y UpdateApplicationStatus imponen la misma autorización por rol (EnsureCanCreateJobOffer) más control de pertenencia del empleador propietario (EmployerId == actorId), asegurando que el frontend nunca actúe como único límite de seguridad.",
+      "FrontEnd/OneItb-FE/src/Components/jobs/EmployerJobOffers.jsx; API Graphql/Services/Jobs/JobService.cs; roleRoutingMatrix.test.jsx"
+    ],
+    [
+      "¿Cómo resuelve la aplicación la sincronización de sesiones en múltiples pestañas y qué ocurre si un usuario cierra sesión remotamente mientras un WebSocket está activo?",
+      "Apollo Client está envuelto por sessionBoundaryLink y un gestor de época de sesión (sessionEpoch). Cuando se dispara un evento de logout en cualquier pestaña (BroadcastChannel), la suscripción WebSocket activa se descarta de inmediato, se limpian los transportes y se purga tanto la memoria caché de Apollo como el almacenamiento local. Si otra cuenta inicia sesión en la misma ventana, useChatSubscription memoiza el documento por el ID del nuevo usuario, forzando la reconexión en la nueva época e impidiendo que queden mensajes o notificaciones cruzadas.",
+      "FrontEnd/OneItb-FE/src/Components/chat/useChatSubscription.js; src/data/graphql/GraphqlProvider.js; privateChatRecovery.gob12.test.jsx"
+    ],
+    [
+      "Plan de contingencia in situ: ¿Qué harían si en plena defensa falla la conexión de red del aula o el proyector HDMI tiene problemas de resolución?",
+      "El plan de contingencia previsto para la mesa, cuya verificación presencial y ensayos cronometrados siguen pendientes, contempla tres niveles: 1) un entorno local autónomo, sin dependencia de Internet, con Docker SQL Server 2022, Kestrel sobre .NET 8 y el frontend servido localmente; 2) un respaldo de consola con PowerShell o cURL para demostrar la autorización de descarga privada y la respuesta HTTP 206 si falla la interfaz o el WebSocket; y 3) un respaldo de proyección con las diapositivas en PDF y el paquete maestro de defensa en un pendrive de contingencia, además de la copia impresa a color y encuadernada de la memoria técnica para la entrega física.",
+      "scripts/Test-DefenseDemoReadiness.ps1; docs/audit/RUNBOOK_DEV.md (puesta en marcha local)"
+    ]
+  ]
+}

@@ -1,0 +1,22 @@
+.git/
+
+**/bin/
+**/obj/
+**/node_modules/
+**/dist/
+**/build/
+**/coverage/
+**/TestResults/
+
+API Graphql/OneITB/wwwroot/uploads/*
+API Graphql/OneITB/App_Data/DataProtection-Keys/*
+
+.env
+.env.*
+*.log
+*.tmp
+*.bak
+*.orig
+*.rej
+Thumbs.db
+.DS_Store

@@ -1,0 +1,43 @@
+# .NET / Visual Studio
+bin/
+obj/
+*.user
+*.suo
+*.cache
+.vs/
+TestResults/
+*.trx
+*.coverage
+
+# Node / Vite
+node_modules/
+FrontEnd/OneItb-FE/dist/
+FrontEnd/OneItb-FE/coverage/
+.vite/
+*.tsbuildinfo
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pfx
+*.key
+*.pem
+appsettings.Development.local.json
+appsettings.Local.json
+
+# Runtime uploads, logs, backups & portable kit
+API Graphql/OneITB/wwwroot/uploads/*
+!API Graphql/OneITB/wwwroot/uploads/.gitkeep
+logs/
+backups/
+offline-kit/
+*.log
+*.bak
+
+# OS / Editor temporary files
+.DS_Store
+Thumbs.db
+~$*.docx
+~$*.pptx
+*.tmp
